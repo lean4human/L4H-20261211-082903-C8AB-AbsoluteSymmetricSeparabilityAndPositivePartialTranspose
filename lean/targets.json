@@ -24,6 +24,30 @@
           "value": "解决这一等价问题将确定，对所有对称子空间内的酉变换检验投影部分转置的半正定性，能否完全刻画所有局部维数下的绝对对称可分态。该问题联系了部分转置正性的谱判据与对称可分态的凸几何。"
         }
       },
+      "review": {
+        "boundary_cases": "Local dimension one is included. Local dimension two is covered by Theorem Two of the paper. Zero eigenvalues are admitted by the density assumptions, and the decomposition permits zero terms only for the zero operator.",
+        "correspondence": {
+          "conclusion": "For each supported state the two predicates are equivalent. One tests projected partial-transpose positivity after all symmetric unitaries, and the other tests separability after all symmetric unitaries.",
+          "correspondence": "In the product basis the swap projection, support equations, index exchanges and four tensor-square entry factors directly implement Sections Two and Four. The equivalence compares the two complete universal predicates.",
+          "definitions": "The target uses the identity-and-swap projection, Hermitian quadratic-form positivity, second-factor transpose, symmetric unitary zero extensions and finite tensor squares of local rank-one positive matrices.",
+          "hypotheses": "For every positive local dimension the target considers every positive semidefinite Hermitian complex matrix of trace one supported on the symmetric subspace.",
+          "reviewer": "site-review-1F_o-91WrGaq_IiC2iszYutSwg097hjczbbCgR1Nvjs",
+          "scope": "The original general-dimension question is registered in full. The source proves one inclusion and equality in local dimension two, and its higher-dimensional spectral tests address the PPT side.",
+          "source_statement": "The four authors ask in Section Six item e whether absolutely symmetric separable states and absolutely symmetric PPT states coincide. Their definitions are the two predicates in the conclusion."
+        },
+        "dependencies": "The review uses the first arXiv version, the byte-fixed manuscript and Lean file, and the same-revision bilingual render and management records. The Lean target imports Mathlib and defines all predicates used by the claim.",
+        "domains": "Local vectors range over finite-dimensional complex space in every positive natural dimension. Ambient matrices are indexed by ordered pairs of local basis indices. The state and unitary predicates select operators supported on the symmetric square.",
+        "evidence": {
+          "audit_sha256": "c6799f45dfedb3f7dcaf389416a1a47851503df47d362b76f92ed72f58d376a4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "078a20e56e203d1c59791a435da50ae305fcae36a24a38461637954cc7e5c666"
+        },
+        "nonvacuity": "A unit basis tensor square gives a supported pure density operator in each dimension, and the symmetric projection is the zero extension of the identity on the symmetric space. Thus both quantified domains are nonempty.",
+        "preparer": "site-publication-14f022872dda8bbafcf92e6f047f325f8cca9134",
+        "reviewer": "site-review-1F_o-91WrGaq_IiC2iszYutSwg097hjczbbCgR1Nvjs",
+        "source_sha256": "7ca60e7511eff23970eb37b5bf4bef1a62677039ce397381c4de8de62463a73b",
+        "target_digest": "6c1fad94cfd3ef53ff20b522638f945880286247ad3a1621b78264515602a433"
+      },
       "source": {
         "authors": [
           "Gabriel Champagne",
@@ -37,7 +61,7 @@
         "revision": "14f022872dda8bbafcf92e6f047f325f8cca9134",
         "sha256": "7ca60e7511eff23970eb37b5bf4bef1a62677039ce397381c4de8de62463a73b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6c1fad94cfd3ef53ff20b522638f945880286247ad3a1621b78264515602a433"
     }
   }
