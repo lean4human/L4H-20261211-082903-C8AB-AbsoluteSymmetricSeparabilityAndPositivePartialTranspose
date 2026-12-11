@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-082903-C8AB-AbsoluteSymmetricSeparabilityAndPositivePartialTranspose",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$, consider the two-particle symmetric subspace\n$$S=\\mathbb C^d\\vee\\mathbb C^d=\\operatorname{span}_{\\mathbb C}\\{v\\otimes v:v\\in\\mathbb C^d\\}\\subseteq H=\\mathbb C^d\\otimes\\mathbb C^d.$$\nLet $P$ be the orthogonal projection onto $S$ and let $\\rho$ be any density operator on $H$ satisfying $P\\rho P=\\rho$. An operator $\\sigma$ supported on $S$ is separable if it admits a finite decomposition\n$$\\sigma=\\sum_{r=1}^{n}(v_rv_r^*)\\otimes(v_rv_r^*),\\qquad v_r\\in\\mathbb C^d.$$\nThe state $\\rho$ is absolutely symmetric separable if $U\\rho U^*$ is separable for every unitary $U$ on $S$. It is absolutely symmetric PPT if $P(U\\rho U^*)^\\Gamma P$ is positive semidefinite for every unitary $U$ on $S$, where $\\Gamma$ is partial transposition on the second tensor factor.\n\nDo these two classes of states coincide for every positive local dimension? Prove or disprove the universal equivalence\n$$\\bigl[\\forall U\\in\\mathrm U(S),\\ P(U\\rho U^*)^\\Gamma P\\succeq 0\\bigr]\\quad\\Longleftrightarrow\\quad\\bigl[\\forall U\\in\\mathrm U(S),\\ U\\rho U^*\\text{ is separable}\\bigr].$$\nThe implication from absolute symmetric separability to absolute symmetric PPT is established in the source. Its Theorem Two proves equality when $d=2$. The question concerns all positive local dimensions.",
+          "title": "Do absolute symmetric separability and absolute symmetric PPT coincide?",
+          "value": "Resolving the equality would determine whether the projected partial-transpose test over every symmetric change of basis captures absolute separability for all symmetric bipartite quantum states. The question links spectral criteria for positive partial transpose to the convex geometry of symmetric separability."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，考虑双粒子的对称子空间\n$$S=\\mathbb C^d\\vee\\mathbb C^d=\\operatorname{span}_{\\mathbb C}\\{v\\otimes v:v\\in\\mathbb C^d\\}\\subseteq H=\\mathbb C^d\\otimes\\mathbb C^d.$$\n设 $P$ 为到 $S$ 的正交投影，$\\rho$ 为 $H$ 上满足 $P\\rho P=\\rho$ 的任意密度算子。支撑于 $S$ 的算子 $\\sigma$ 可分，是指它可以写成有限和\n$$\\sigma=\\sum_{r=1}^{n}(v_rv_r^*)\\otimes(v_rv_r^*),\\qquad v_r\\in\\mathbb C^d.$$\n如果对 $S$ 上的每个酉算子 $U$，$U\\rho U^*$ 都可分，则称 $\\rho$ 为绝对对称可分态。如果对 $S$ 上的每个酉算子 $U$，$P(U\\rho U^*)^\\Gamma P$ 都是半正定的，则称 $\\rho$ 为绝对对称 PPT（正部分转置）态，其中 $\\Gamma$ 表示对第二个张量因子作部分转置。\n\n这两类态在所有正的局部维数中是否重合？证明或否定下列全称等价命题：\n$$\\bigl[\\forall U\\in\\mathrm U(S),\\ P(U\\rho U^*)^\\Gamma P\\succeq 0\\bigr]\\quad\\Longleftrightarrow\\quad\\bigl[\\forall U\\in\\mathrm U(S),\\ U\\rho U^*\\text{ 可分}\\bigr].$$\n原文已给出从绝对对称可分到绝对对称 PPT 的蕴涵，并在定理二中证明 $d=2$ 时两类态重合。此处所问为所有正的局部维数。",
+          "title": "绝对对称可分态与绝对对称 PPT 态是否重合？",
+          "value": "解决这一等价问题将确定，对所有对称子空间内的酉变换检验投影部分转置的半正定性，能否完全刻画所有局部维数下的绝对对称可分态。该问题联系了部分转置正性的谱判据与对称可分态的凸几何。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gabriel Champagne",
+          "Nathaniel Johnston",
+          "Mitchell MacDonald",
+          "Logan Pipes"
+        ],
+        "locator": "Section Six, item e, printed page twenty of the first arXiv version. Definitions Two and Three in Section Four, printed page eight, and Section Two, subsections Two and Three, printed pages three and four, specify the domain and the two properties.",
+        "path": "README.md",
+        "prior_credit": "The authors prove the inclusion of absolutely symmetric separable states in absolutely symmetric PPT states immediately after Definition Three. Their Theorem Two establishes equality in local dimension two. Theorem One characterizes absolute symmetric PPT by symmetric matricizations, and Corollary Three simplifies the test in local dimension three.",
+        "revision": "14f022872dda8bbafcf92e6f047f325f8cca9134",
+        "sha256": "7ca60e7511eff23970eb37b5bf4bef1a62677039ce397381c4de8de62463a73b"
+      },
+      "state": "preparing",
+      "target_digest": "6c1fad94cfd3ef53ff20b522638f945880286247ad3a1621b78264515602a433"
+    }
+  }
 }
