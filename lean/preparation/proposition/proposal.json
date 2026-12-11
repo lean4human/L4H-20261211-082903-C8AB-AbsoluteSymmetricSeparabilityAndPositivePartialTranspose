@@ -1,0 +1,126 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$, consider the two-particle symmetric subspace\n$$S=\\mathbb C^d\\vee\\mathbb C^d=\\operatorname{span}_{\\mathbb C}\\{v\\otimes v:v\\in\\mathbb C^d\\}\\subseteq H=\\mathbb C^d\\otimes\\mathbb C^d.$$",
+      "id": "dimension-and-symmetric-space",
+      "lean_fragment": "  ∀ (d : ℕ), 0 < d →\n    let JointIndex := Fin d × Fin d\n    let projection : Matrix JointIndex JointIndex ℂ := fun a b =>\n      ((if a = b then (1 : ℂ) else 0) +\n        (if a.1 = b.2 ∧ a.2 = b.1 then 1 else 0)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the standard product basis of $H$. The density operator satisfies $\\rho=\\rho^*$, $\\rho\\succeq0$ and $\\operatorname{Tr}(\\rho)=1$, in addition to its symmetric support. The orthogonal projector is given by\n$$P(e_i\\otimes e_j)=\\tfrac12(e_i\\otimes e_j+e_j\\otimes e_i).$$",
+      "id": "symmetric-projection",
+      "lean_fragment": "    let JointIndex := Fin d × Fin d\n    let projection : Matrix JointIndex JointIndex ℂ := fun a b =>\n      ((if a = b then (1 : ℂ) else 0) +\n        (if a.1 = b.2 ∧ a.2 = b.1 then 1 else 0)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the standard product basis of $H$. The density operator satisfies $\\rho=\\rho^*$, $\\rho\\succeq0$ and $\\operatorname{Tr}(\\rho)=1$, in addition to its symmetric support. The orthogonal projector is given by\n$$P(e_i\\otimes e_j)=\\tfrac12(e_i\\otimes e_j+e_j\\otimes e_i).$$",
+      "id": "density-and-support",
+      "lean_fragment": "    let positive : Matrix JointIndex JointIndex ℂ → Prop := fun A =>\n      Matrix.conjTranspose A = A ∧\n        ∀ x : JointIndex → ℂ,\n          0 ≤ (Finset.sum (Finset.univ : Finset JointIndex) (fun i =>\n            Finset.sum (Finset.univ : Finset JointIndex) (fun j =>\n              star (x i) * A i j * x j))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P$ be the orthogonal projection onto $S$ and let $\\rho$ be any density operator on $H$ satisfying $P\\rho P=\\rho$. An operator $\\sigma$ supported on $S$ is separable if it admits a finite decomposition",
+      "id": "symmetric-support-equation",
+      "lean_fragment": "    ∀ rho : Matrix JointIndex JointIndex ℂ,\n      positive rho → Matrix.trace rho = 1 →\n      projection * rho * projection = rho →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P$ be the orthogonal projection onto $S$ and let $\\rho$ be any density operator on $H$ satisfying $P\\rho P=\\rho$. An operator $\\sigma$ supported on $S$ is separable if it admits a finite decomposition\n$$\\sigma=\\sum_{r=1}^{n}(v_rv_r^*)\\otimes(v_rv_r^*),\\qquad v_r\\in\\mathbb C^d.$$",
+      "id": "finite-separable-decomposition",
+      "lean_fragment": "    let separable : Matrix JointIndex JointIndex ℂ → Prop := fun A =>\n      ∃ (n : ℕ) (v : Fin n → Fin d → ℂ),\n        ∀ i j : JointIndex,\n          A i j = Finset.sum (Finset.univ : Finset (Fin n)) (fun r =>\n            v r i.1 * star (v r j.1) * v r i.2 * star (v r j.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing operators as matrices on $H$, the partial transpose is\n$$(A^\\Gamma)_{(i,j),(k,l)}=A_{(i,l),(k,j)}.$$",
+      "id": "second-factor-partial-transpose",
+      "lean_fragment": "    let partialTranspose : Matrix JointIndex JointIndex ℂ →\n        Matrix JointIndex JointIndex ℂ := fun A i j =>\n      A (i.1, j.2) (j.1, i.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A unitary on $S$ acts on $H$ by its zero extension, characterized by\n$$PUP=U,\\qquad U^*U=UU^*=P.$$",
+      "id": "symmetric-unitary-zero-extension",
+      "lean_fragment": "    let symmetricUnitary : Matrix JointIndex JointIndex ℂ → Prop := fun U =>\n      projection * U * projection = U ∧\n        Matrix.conjTranspose U * U = projection ∧\n        U * Matrix.conjTranspose U = projection",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The projection in the PPT test is applied on both sides after partial transposition. Positive semidefiniteness means Hermiticity and nonnegative quadratic form on every vector of $H$. The finite separable decomposition uses arbitrary complex vectors, so it includes all nonnegative real weights by scaling the vectors.",
+      "id": "projected-ppt-and-positivity",
+      "lean_fragment": "        ((∀ U : Matrix JointIndex JointIndex ℂ, symmetricUnitary U →\n            positive (projection *\n              partialTranspose (U * rho * Matrix.conjTranspose U) * projection)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state $\\rho$ is absolutely symmetric separable if $U\\rho U^*$ is separable for every unitary $U$ on $S$. It is absolutely symmetric PPT if $P(U\\rho U^*)^\\Gamma P$ is positive semidefinite for every unitary $U$ on $S$, where $\\Gamma$ is partial transposition on the second tensor factor.\n\nDo these two classes of states coincide for every positive local dimension? Prove or disprove the universal equivalence\n$$\\bigl[\\forall U\\in\\mathrm U(S),\\ P(U\\rho U^*)^\\Gamma P\\succeq 0\\bigr]\\quad\\Longleftrightarrow\\quad\\bigl[\\forall U\\in\\mathrm U(S),\\ U\\rho U^*\\text{ is separable}\\bigr].$$\nThe implication from absolute symmetric separability to absolute symmetric PPT is established in the source. Its Theorem Two proves equality when $d=2$. The question concerns all positive local dimensions.",
+      "id": "absolute-equivalence",
+      "lean_fragment": "        ((∀ U : Matrix JointIndex JointIndex ℂ, symmetricUnitary U →\n            positive (projection *\n              partialTranspose (U * rho * Matrix.conjTranspose U) * projection)) ↔\n          (∀ U : Matrix JointIndex JointIndex ℂ, symmetricUnitary U →\n            separable (U * rho * Matrix.conjTranspose U)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-14f022872dda8bbafcf92e6f047f325f8cca9134",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records the equality of the two absolute classes for every positive local dimension and every supported density operator. It encodes symmetric-space unitary conjugation, projected partial transpose and the finite tensor-square decomposition explicitly.",
+      "credit": "Gabriel Champagne, Nathaniel Johnston, Mitchell MacDonald and Logan Pipes posed this question in item e of Section Six of their first arXiv version in August 2021. The same paper establishes the inclusion from absolute symmetric separability and proves equality in local dimension two.",
+      "motivation": "The authors ask whether nonnegative projected partial transpose after every unitary change of basis on symmetric space characterizes absolute symmetric separability. This would connect the spectral tests for projected partial transpose to the structure of separable symmetric states.",
+      "statement": "For every positive integer $d$, consider the two-particle symmetric subspace\n$$S=\\mathbb C^d\\vee\\mathbb C^d=\\operatorname{span}_{\\mathbb C}\\{v\\otimes v:v\\in\\mathbb C^d\\}\\subseteq H=\\mathbb C^d\\otimes\\mathbb C^d.$$\nLet $P$ be the orthogonal projection onto $S$ and let $\\rho$ be any density operator on $H$ satisfying $P\\rho P=\\rho$. An operator $\\sigma$ supported on $S$ is separable if it admits a finite decomposition\n$$\\sigma=\\sum_{r=1}^{n}(v_rv_r^*)\\otimes(v_rv_r^*),\\qquad v_r\\in\\mathbb C^d.$$\nThe state $\\rho$ is absolutely symmetric separable if $U\\rho U^*$ is separable for every unitary $U$ on $S$. It is absolutely symmetric PPT if $P(U\\rho U^*)^\\Gamma P$ is positive semidefinite for every unitary $U$ on $S$, where $\\Gamma$ is partial transposition on the second tensor factor.\n\nDo these two classes of states coincide for every positive local dimension? Prove or disprove the universal equivalence\n$$\\bigl[\\forall U\\in\\mathrm U(S),\\ P(U\\rho U^*)^\\Gamma P\\succeq 0\\bigr]\\quad\\Longleftrightarrow\\quad\\bigl[\\forall U\\in\\mathrm U(S),\\ U\\rho U^*\\text{ is separable}\\bigr].$$\nThe implication from absolute symmetric separability to absolute symmetric PPT is established in the source. Its Theorem Two proves equality when $d=2$. The question concerns all positive local dimensions.",
+      "title": "Do absolute symmetric separability and absolute symmetric PPT coincide?"
+    },
+    "zh": {
+      "contribution": "形式化目标把两类绝对性质的相等性写成对每个正局部维数及每个具有对称支撑的密度算子成立的等价命题，并明确给出酉共轭、投影部分转置和有限张量平方分解。",
+      "credit": "本题由 Gabriel Champagne、Nathaniel Johnston、Mitchell MacDonald 和 Logan Pipes 在二零二一年八月的 arXiv 首版第六节 e 项提出。原论文给出了从绝对对称可分性到投影绝对对称正部分转置性质的包含关系，并证明了局部维数为二时的相等性。",
+      "motivation": "作者询问，在对称子空间内作任意酉基变换之后，投影部分转置均为半正定，能否刻画绝对对称可分态。回答这一问题将联系投影部分转置的谱判据与对称可分态的结构。",
+      "statement": "对每个正整数 $d$，考虑双粒子的对称子空间\n$$S=\\mathbb C^d\\vee\\mathbb C^d=\\operatorname{span}_{\\mathbb C}\\{v\\otimes v:v\\in\\mathbb C^d\\}\\subseteq H=\\mathbb C^d\\otimes\\mathbb C^d.$$\n设 $P$ 为到 $S$ 的正交投影，$\\rho$ 为 $H$ 上满足 $P\\rho P=\\rho$ 的任意密度算子。支撑于 $S$ 的算子 $\\sigma$ 可分，是指它可以写成有限和\n$$\\sigma=\\sum_{r=1}^{n}(v_rv_r^*)\\otimes(v_rv_r^*),\\qquad v_r\\in\\mathbb C^d.$$\n如果对 $S$ 上的每个酉算子 $U$，$U\\rho U^*$ 都可分，则称 $\\rho$ 为绝对对称可分态。如果对 $S$ 上的每个酉算子 $U$，$P(U\\rho U^*)^\\Gamma P$ 都是半正定的，则称 $\\rho$ 为绝对对称 PPT（正部分转置）态，其中 $\\Gamma$ 表示对第二个张量因子作部分转置。\n\n这两类态在所有正的局部维数中是否重合？证明或否定下列全称等价命题：\n$$\\bigl[\\forall U\\in\\mathrm U(S),\\ P(U\\rho U^*)^\\Gamma P\\succeq 0\\bigr]\\quad\\Longleftrightarrow\\quad\\bigl[\\forall U\\in\\mathrm U(S),\\ U\\rho U^*\\text{ 可分}\\bigr].$$\n原文已给出从绝对对称可分到绝对对称 PPT 的蕴涵，并在定理二中证明 $d=2$ 时两类态重合。此处所问为所有正的局部维数。",
+      "title": "绝对对称可分态与绝对对称 PPT 态是否重合？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-082903-C8AB-AbsoluteSymmetricSeparabilityAndPositivePartialTranspose",
+  "review_scope": {
+    "boundary_cases": "Local dimension one is included. Local dimension two is covered by Theorem Two of the paper. Zero eigenvalues are admitted by the density assumptions, and the decomposition permits zero terms only for the zero operator.",
+    "correspondence": {
+      "conclusion": "For each supported state the two predicates are equivalent. One tests projected partial-transpose positivity after all symmetric unitaries, and the other tests separability after all symmetric unitaries.",
+      "correspondence": "In the product basis the swap projection, support equations, index exchanges and four tensor-square entry factors directly implement Sections Two and Four. The equivalence compares the two complete universal predicates.",
+      "definitions": "The target uses the identity-and-swap projection, Hermitian quadratic-form positivity, second-factor transpose, symmetric unitary zero extensions and finite tensor squares of local rank-one positive matrices.",
+      "hypotheses": "For every positive local dimension the target considers every positive semidefinite Hermitian complex matrix of trace one supported on the symmetric subspace.",
+      "reviewer": "site-review-1F_o-91WrGaq_IiC2iszYutSwg097hjczbbCgR1Nvjs",
+      "scope": "The original general-dimension question is registered in full. The source proves one inclusion and equality in local dimension two, and its higher-dimensional spectral tests address the PPT side.",
+      "source_statement": "The four authors ask in Section Six item e whether absolutely symmetric separable states and absolutely symmetric PPT states coincide. Their definitions are the two predicates in the conclusion."
+    },
+    "dependencies": "The review uses the first arXiv version, the byte-fixed manuscript and Lean file, and the same-revision bilingual render and management records. The Lean target imports Mathlib and defines all predicates used by the claim.",
+    "domains": "Local vectors range over finite-dimensional complex space in every positive natural dimension. Ambient matrices are indexed by ordered pairs of local basis indices. The state and unitary predicates select operators supported on the symmetric square.",
+    "nonvacuity": "A unit basis tensor square gives a supported pure density operator in each dimension, and the symmetric projection is the zero extension of the identity on the symmetric space. Thus both quantified domains are nonempty.",
+    "preparer": "site-publication-14f022872dda8bbafcf92e6f047f325f8cca9134",
+    "reviewer": "site-review-1F_o-91WrGaq_IiC2iszYutSwg097hjczbbCgR1Nvjs",
+    "source_sha256": "7ca60e7511eff23970eb37b5bf4bef1a62677039ce397381c4de8de62463a73b",
+    "target_digest": "6c1fad94cfd3ef53ff20b522638f945880286247ad3a1621b78264515602a433"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gabriel Champagne",
+      "Nathaniel Johnston",
+      "Mitchell MacDonald",
+      "Logan Pipes"
+    ],
+    "locator": "Section Six, item e, printed page twenty of the first arXiv version. Definitions Two and Three in Section Four, printed page eight, and Section Two, subsections Two and Three, printed pages three and four, specify the domain and the two properties.",
+    "path": "README.md",
+    "prior_credit": "The authors prove the inclusion of absolutely symmetric separable states in absolutely symmetric PPT states immediately after Definition Three. Their Theorem Two establishes equality in local dimension two. Theorem One characterizes absolute symmetric PPT by symmetric matricizations, and Corollary Three simplifies the test in local dimension three.",
+    "revision": "14f022872dda8bbafcf92e6f047f325f8cca9134",
+    "sha256": "7ca60e7511eff23970eb37b5bf4bef1a62677039ce397381c4de8de62463a73b"
+  },
+  "source_digest": "7ca60e7511eff23970eb37b5bf4bef1a62677039ce397381c4de8de62463a73b",
+  "sources": {
+    "README.md": {
+      "sha256": "7ca60e7511eff23970eb37b5bf4bef1a62677039ce397381c4de8de62463a73b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 0 < d →\n    let JointIndex := Fin d × Fin d\n    let projection : Matrix JointIndex JointIndex ℂ := fun a b =>\n      ((if a = b then (1 : ℂ) else 0) +\n        (if a.1 = b.2 ∧ a.2 = b.1 then 1 else 0)) / 2\n    let positive : Matrix JointIndex JointIndex ℂ → Prop := fun A =>\n      Matrix.conjTranspose A = A ∧\n        ∀ x : JointIndex → ℂ,\n          0 ≤ (Finset.sum (Finset.univ : Finset JointIndex) (fun i =>\n            Finset.sum (Finset.univ : Finset JointIndex) (fun j =>\n              star (x i) * A i j * x j))).re\n    let partialTranspose : Matrix JointIndex JointIndex ℂ →\n        Matrix JointIndex JointIndex ℂ := fun A i j =>\n      A (i.1, j.2) (j.1, i.2)\n    let symmetricUnitary : Matrix JointIndex JointIndex ℂ → Prop := fun U =>\n      projection * U * projection = U ∧\n        Matrix.conjTranspose U * U = projection ∧\n        U * Matrix.conjTranspose U = projection\n    let separable : Matrix JointIndex JointIndex ℂ → Prop := fun A =>\n      ∃ (n : ℕ) (v : Fin n → Fin d → ℂ),\n        ∀ i j : JointIndex,\n          A i j = Finset.sum (Finset.univ : Finset (Fin n)) (fun r =>\n            v r i.1 * star (v r j.1) * v r i.2 * star (v r j.2))\n    ∀ rho : Matrix JointIndex JointIndex ℂ,\n      positive rho → Matrix.trace rho = 1 →\n      projection * rho * projection = rho →\n        ((∀ U : Matrix JointIndex JointIndex ℂ, symmetricUnitary U →\n            positive (projection *\n              partialTranspose (U * rho * Matrix.conjTranspose U) * projection)) ↔\n          (∀ U : Matrix JointIndex JointIndex ℂ, symmetricUnitary U →\n            separable (U * rho * Matrix.conjTranspose U)))\n",
+    "state": "preparing",
+    "target_digest": "6c1fad94cfd3ef53ff20b522638f945880286247ad3a1621b78264515602a433"
+  },
+  "target_id": "proposition"
+}

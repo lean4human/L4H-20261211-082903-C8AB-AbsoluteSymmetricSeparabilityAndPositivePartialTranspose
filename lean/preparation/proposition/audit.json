@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one gives a one-dimensional ambient and symmetric space. Dimension zero is outside the quantified domain.",
+      "clause": "dimension-and-symmetric-space",
+      "conclusion": "Both absolute properties concern the same symmetric square inside the complex tensor product at the chosen local dimension.",
+      "definitions": "The complex tensor-product basis is indexed by a pair of local indices. The symmetric span is the range of the average of identity and swap.",
+      "dependencies": "Section Two specifies finite complex spaces, and subsection Two identifies the symmetric span and its orthogonal projection.",
+      "hypotheses": "The dimension is positive and the two local factors have equal dimension. The complex field and the product indexing are fixed.",
+      "nonvacuity": "For any positive dimension a local basis vector has a nonzero tensor square in the symmetric span.",
+      "quantifiers": "Every positive natural local dimension is quantified at the start of the target, before the state or either unitary.",
+      "scope_and_credit": "This is the domain of the four authors’ item e. It includes all positive dimensions, including the cases covered in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tensor with equal basis indices is fixed. For different indices the rule averages the two distinct ordered basis tensors.",
+      "clause": "symmetric-projection",
+      "conclusion": "Applying the matrix to a basis tensor returns half the sum of that tensor and its swapped tensor, as required by the source.",
+      "definitions": "The two indicator terms are the identity matrix and the factor-swap matrix. Division by two gives their average.",
+      "dependencies": "Section Two subsection Two, printed page three, gives this projection formula and identifies the range as the symmetric subspace.",
+      "hypotheses": "The use of the standard orthonormal product basis makes each entry of the average determined by equality of pairs of indices.",
+      "nonvacuity": "The projection fixes each diagonal basis tensor, which exists at every positive local dimension.",
+      "quantifiers": "The displayed projection rule specifies its action on every pair of standard basis vectors in the ambient product space.",
+      "scope_and_credit": "The projection fixes the symmetric domain and is used for both state support and the projected PPT test in the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular density matrices are included. Positivity is semidefinite and a symmetric state can vanish on the orthogonal complement.",
+      "clause": "density-and-support",
+      "conclusion": "The quantified states are exactly the ambient zero extensions of symmetric density operators, with the same ordinary trace.",
+      "definitions": "The Lean positivity predicate pairs Hermiticity with the nonnegative real part of the quadratic form on every complex test vector.",
+      "dependencies": "Quantum states are defined on printed page two and the symmetric support equation on printed page three. Lean hypotheses are on lines twenty-seven to twenty-nine.",
+      "hypotheses": "The frozen assumptions require Hermiticity, positive semidefiniteness and trace one. The statement also requires support by sandwiching with the symmetric projection.",
+      "nonvacuity": "In positive dimension the orthogonal projection onto the tensor square of a unit basis vector is a supported trace-one state.",
+      "quantifiers": "For each positive local dimension every ambient complex matrix is considered as a state subject to the density and support hypotheses.",
+      "scope_and_credit": "The hypotheses apply to the state in both absolute properties in item e. The spectral results in Section Four are background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The support condition allows a state of any rank within the symmetric subspace, including a rank-one density operator.",
+      "clause": "symmetric-support-equation",
+      "conclusion": "The comparison holds for exactly the supported density operators described by the original authors in Section Two.",
+      "definitions": "Multiplication by the orthogonal projector on both sides restricts the state to the symmetric subspace and extends it by zero.",
+      "dependencies": "Section Two subsection Two equates a state on symmetric space with the full-space matrix satisfying the support equation.",
+      "hypotheses": "Lean places positive semidefiniteness and trace one alongside the support hypothesis, matching the density operator of the frozen statement.",
+      "nonvacuity": "A normalized coherent tensor has a rank-one projector satisfying the support, positive semidefiniteness and trace hypotheses.",
+      "quantifiers": "Each ambient matrix satisfying the density conditions is subjected to the same symmetric support condition before either universal unitary test.",
+      "scope_and_credit": "The full matrix is a representation of the authors’ symmetric state. The required support keeps the comparison on their original domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty sum is zero and so cannot represent a density operator of trace one. Repeated or zero local vectors do not affect the predicate.",
+      "clause": "finite-separable-decomposition",
+      "conclusion": "The identity is precisely a finite sum of tensor squares of the rank-one positive matrices. A nonnegative weight is absorbed by fourth-root scaling.",
+      "definitions": "The four factors are the row and conjugated column coordinates of the same local vector on the two tensor factors.",
+      "dependencies": "Section Two subsection Three, printed page four, states the decomposition of a symmetric separable state with the same vector in both factors.",
+      "hypotheses": "The operator is supported on the symmetric subspace and the vectors can be arbitrary complex vectors of the specified local dimension.",
+      "nonvacuity": "The projector onto the tensor square of a unit local vector supplies a one-term decomposition.",
+      "quantifiers": "The decomposition existentially chooses a finite natural number and a complex local vector for every summand, then requires equality in each matrix entry.",
+      "scope_and_credit": "This is the separability predicate used in Definition Two. The spectral claims about entanglement witnesses concern a different operator class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The swap fixes entries whose second row and column indices agree. In local dimension one it fixes the whole matrix.",
+      "clause": "second-factor-partial-transpose",
+      "conclusion": "The entry of the resulting matrix uses precisely the original row with the second column coordinate and column with the second row coordinate.",
+      "definitions": "The first row and column components stay fixed. The second row and column components exchange positions, as in ordinary transpose on the second factor.",
+      "dependencies": "Section Two subsection One, printed page three, defines partial transpose by transposing the second tensor factor in each simple tensor.",
+      "hypotheses": "The input is an ambient complex matrix expressed in the chosen product basis. The entry map introduces no complex conjugation.",
+      "nonvacuity": "The formula defines the operation on all ambient matrices, and applying it twice returns the original indices.",
+      "quantifiers": "The partial transpose formula is entrywise for every pair of row indices and every pair of column indices in the product basis.",
+      "scope_and_credit": "Definition Three uses this partial transpose before compression by the orthogonal projector onto the symmetric subspace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the projection is the ambient identity. In larger dimensions the extended identity on symmetric space is the projection.",
+      "clause": "symmetric-unitary-zero-extension",
+      "conclusion": "Restricting to the range gives a unitary, and every unitary on that range extends by zero to a matrix satisfying the equations.",
+      "definitions": "The support equality restricts the unitary to the symmetric subspace. The two adjoint products both equal the orthogonal projection.",
+      "dependencies": "Definitions Two and Three quantify over unitaries on the symmetric subspace defined in Section Two subsection Two.",
+      "hypotheses": "The unitary acts on the same symmetric subspace as the density operator, and its ambient action vanishes on the orthogonal complement.",
+      "nonvacuity": "The projection itself satisfies the three equations and represents the identity transformation on symmetric space.",
+      "quantifiers": "Each absolute predicate ranges over all ambient matrices satisfying all three equations for the zero extension of a symmetric-space unitary.",
+      "scope_and_credit": "Both properties in the original equality use the same unitary domain. The extension equations represent the authors’ stated domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The compressed form vanishes on the orthogonal complement and depends only on the projected vector. Non-strict positivity is retained.",
+      "clause": "projected-ppt-and-positivity",
+      "conclusion": "The compressed matrix is Hermitian with nonnegative quadratic form, which is exactly the projected PPT criterion.",
+      "definitions": "Conjugation is by the unitary and its adjoint. The result is partially transposed before multiplication by the projection on both sides.",
+      "dependencies": "Definition Three, printed page eight, specifies the two projections. The proof of Theorem One on printed page nine explains the equivalent symmetric-vector test.",
+      "hypotheses": "The state is a supported density operator and the transformation is the zero extension of a unitary on symmetric space.",
+      "nonvacuity": "The identity transformation on symmetric space lies in the quantifier domain, and the quadratic form test includes every symmetric test vector.",
+      "quantifiers": "The left predicate tests every symmetric-space unitary, with positivity subsequently testing the quadratic form on every ambient vector.",
+      "scope_and_credit": "The authors’ Definition Three expressly selects projected partial transpose for the question about equality of the two absolute classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality in local dimension two is Theorem Two. The universal claim retains dimension one and every dimension beyond two.",
+      "clause": "absolute-equivalence",
+      "conclusion": "The biconditional compares the two classes. Its right-to-left implication is the known inclusion and its left-to-right implication is the general question.",
+      "definitions": "The left side is absolute symmetric PPT in Definition Three. The right side is absolute symmetric separability in Definition Two.",
+      "dependencies": "Section Six item e asks whether the two classes are equal. The discussion after Definition Three and Theorem Two supply the stated partial results.",
+      "hypotheses": "Both predicates use the same supported trace-one positive semidefinite state in the same positive local dimension.",
+      "nonvacuity": "The state domain contains supported density operators and the unitary domain contains the symmetric identity. The biconditional is evaluated over these domains.",
+      "quantifiers": "The two universal quantifiers over symmetric-space unitaries are separate and appear on the two sides of the biconditional for each state.",
+      "scope_and_credit": "The original question belongs to Champagne, Johnston, MacDonald and Pipes. It is separate from item c on spectra of symmetric two-qubit entanglement witnesses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "078a20e56e203d1c59791a435da50ae305fcae36a24a38461637954cc7e5c666",
+  "repository": "lean4human/L4H-20261211-082903-C8AB-AbsoluteSymmetricSeparabilityAndPositivePartialTranspose",
+  "reviewer_operation": "site-review-1F_o-91WrGaq_IiC2iszYutSwg097hjczbbCgR1Nvjs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Six item e supplies the equality question, Section Two supplies the state, support, projection, transpose and separability definitions, and Section Four supplies both absolute predicates and the known partial results. The anchored clauses cover the domain, state hypotheses, both universal unitary tests and the biconditional. The original inclusion and the dimension-two equality remain credited to the paper.",
+  "source_digest": "7ca60e7511eff23970eb37b5bf4bef1a62677039ce397381c4de8de62463a73b",
+  "target_id": "proposition"
+}
